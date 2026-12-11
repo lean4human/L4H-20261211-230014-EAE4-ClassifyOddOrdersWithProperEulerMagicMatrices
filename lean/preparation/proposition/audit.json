@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Five fails the strict bound, nine fails the power exclusion, and seven satisfies every domain condition.",
+      "clause": "eligible-orders",
+      "conclusion": "The classifier obligations apply at every order satisfying all three domain conditions, with no size cap.",
+      "definitions": "Odd is the natural number parity predicate, while the power uses base three and a natural exponent.",
+      "dependencies": "Mathlib expresses oddness and natural powers directly, and the positivity bound makes natural and positive integer orders equivalent here.",
+      "hypotheses": "The exact domain is the conjunction of a strict lower bound, odd parity and inequality to each power of three.",
+      "nonvacuity": "The order seven lies in the domain and every negative integer is already excluded by the strict bound.",
+      "quantifiers": "The program is fixed first. Each natural order is then tested against all natural exponents before requiring a classification at that order.",
+      "scope_and_credit": "These restrictions come from the second sentence of Mehat’s Problem Nine dot Three on page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The code must halt at seven. Inputs outside the problem’s range impose no evaluation obligation.",
+      "clause": "uniform-terminating-criterion",
+      "conclusion": "The evaluation membership supplies in-range termination with a definite answer for one uniform criterion.",
+      "definitions": "The evaluator of a partial recursive code returns a partial natural result, and the two Boolean decisions are represented by one and zero.",
+      "dependencies": "Mathlib supplies the syntax and evaluation of partial recursive codes on the natural numbers.",
+      "hypotheses": "Evaluation has to yield the Boolean-coded result whenever the order meets the three stated domain tests.",
+      "nonvacuity": "The fixed code must terminate on a nonempty range, and the following equivalence independently forces the answers to be correct.",
+      "quantifiers": "One code is chosen before all inputs. A Boolean result is required in its evaluation at each eligible input.",
+      "scope_and_credit": "The frozen manuscript makes the deciding criterion explicit as an effective interpretation of Mehat’s request for a full classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either Boolean answer is permitted at seven according to mathematical existence, and exactly the same criterion applies at larger eligible orders.",
+      "clause": "classification-correctness",
+      "conclusion": "An affirmative answer implies existence and existence implies an affirmative answer. The other Boolean value entails nonexistence.",
+      "definitions": "Boolean truth is the affirmative answer, and the existence predicate is the conjunction of all defining matrix conditions.",
+      "dependencies": "Ordinary logical equivalence in Lean links the computed Boolean result to the full matrix predicate.",
+      "hypotheses": "Correctness is conditional on eligibility of the order and concerns the Boolean whose encoding is produced by evaluation.",
+      "nonvacuity": "A constant answer code would have to establish its claimed answer across the whole eligible range by the same equivalence.",
+      "quantifiers": "At each eligible order the computed Boolean is tied to the existential statement for a matrix and a single constant at that order.",
+      "scope_and_credit": "Mehat’s question asks which eligible orders admit examples, so the criterion must determine membership and nonmembership.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source definition begins at order one, whereas the classification starts beyond order five. A zero constant is inadmissible.",
+      "clause": "integer-witness-and-constant",
+      "conclusion": "The existence side uses a square integer matrix and a single nonzero integer for the Gram equation and both diagonal equations.",
+      "definitions": "Both matrix axes are indexed by the same finite type of the specified size, and both entries and the constant belong to the integers.",
+      "dependencies": "The matrix type and the finite index family come from Mathlib and preserve the zero-based indexing in the manuscript.",
+      "hypotheses": "The source definition assumes a positive order and a nonzero integer constant. Eligibility implies positivity.",
+      "nonvacuity": "The all-zero matrix cannot witness the property because the row Gram equation uses a nonzero constant on a nonempty index set.",
+      "quantifiers": "At any fixed eligible order the existential matrix and constant may depend on the order and are shared by all defining conditions.",
+      "scope_and_credit": "This is the witness domain in Mehat’s Definition One dot One on page one, which cites Müller’s definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal Gram entries give the row norms, and every off-diagonal Gram entry has to vanish.",
+      "clause": "row-gram-identity",
+      "conclusion": "Distinct rows are orthogonal and each row has squared norm equal to the shared constant.",
+      "definitions": "Matrix multiplication is with the transpose on the right, and the typed identity is scaled by the shared integer constant.",
+      "dependencies": "Mathlib supplies matrix multiplication, transpose, scalar action and the square identity matrix.",
+      "hypotheses": "A common nonzero integer constant and a square integer matrix are fixed by the surrounding existential binders.",
+      "nonvacuity": "At the eligible order seven there are distinct rows, and the diagonal entries still require a nonzero squared norm.",
+      "quantifiers": "The matrix identity applies to all ordered pairs of rows of the chosen matrix.",
+      "scope_and_credit": "The specified multiplication order is Equation One of Mehat’s Definition One dot One, which follows Müller.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint positions of the main diagonal are included, from the upper left to the lower right.",
+      "clause": "main-diagonal",
+      "conclusion": "The squared main diagonal entries add to the very same value as each row’s squared norm.",
+      "definitions": "An entry with equal row and column indices is on the main diagonal and its integer square is the summand.",
+      "dependencies": "The universal finite set of the index type gives each index between zero and one less than the order exactly once.",
+      "hypotheses": "The sum is taken for the same candidate matrix and equals the already fixed nonzero integer constant.",
+      "nonvacuity": "The diagonal is nonempty at each eligible order, and its required sum is nonzero.",
+      "quantifiers": "The finite sum uses every row index once and chooses the same index for the column.",
+      "scope_and_credit": "Equation Two on page one of Mehat gives this main-diagonal requirement in the definition credited to Müller.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reversed column starts at the final index and ends at zero. In odd order the center belongs to both separate sums.",
+      "clause": "reverse-diagonal",
+      "conclusion": "The sum of all squared antidiagonal entries equals the shared constant.",
+      "definitions": "Reversal sends an index to one less than the order minus the index, giving the antidiagonal position.",
+      "dependencies": "Mathlib provides finite index reversal and an enumeration covering the full finite index set.",
+      "hypotheses": "The antidiagonal uses the same integer matrix and constant as the orthogonality and main-diagonal equations.",
+      "nonvacuity": "The antidiagonal has entries off the main diagonal at every eligible order, and its sum must equal a nonzero value.",
+      "quantifiers": "Every row index occurs once, paired with its reversed column index in the same finite set.",
+      "scope_and_credit": "Equation Three on page one of Mehat gives the antidiagonal requirement in the definition credited to Müller.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Entries differing only in sign produce the same square and therefore cannot appear at two distinct positions of a proper matrix.",
+      "clause": "distinct-entry-squares",
+      "conclusion": "Equal entry squares imply equal positions, which is equivalent to distinct squares at all distinct positions.",
+      "definitions": "The map sends an ordered position to the integer square of its matrix entry.",
+      "dependencies": "Mathlib’s injectivity predicate on a finite product expresses precisely the source’s pairwise comparison.",
+      "hypotheses": "The source requires inequality of squares whenever the positions are distinct, including positions in different rows and columns.",
+      "nonvacuity": "Each eligible order has many distinct positions, and the condition compares all of them, including two zero entries if present.",
+      "quantifiers": "Injectivity compares any two positions in the Cartesian product of the entire row and column index sets.",
+      "scope_and_credit": "Pairwise distinct entry squares are the properness requirement immediately following Equation Three in Mehat’s Definition One dot One.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c1ef8b5d0e057cbec7ab6baf9ceea782f3c44f586b05c8f5ad490227d760147a",
+  "repository": "lean4human/L4H-20261211-230014-EAE4-ClassifyOddOrdersWithProperEulerMagicMatrices",
+  "reviewer_operation": "site-review-YSZLOECR-CBbhjjIGLLJNh4r8BpRf17zNLclUnqg46Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second sentence of Mehat’s Problem Nine dot Three on page fifteen fixes the eligible orders and asks for a full classification. The frozen manuscript expresses that request as a deciding criterion. The target requires uniform effective evaluation on that entire domain and correctness in both directions. Its matrix predicate includes the integer domain, the shared nonzero constant, all three equations of Definition One dot One and pairwise distinct squares across all positions. The independently phrased order-seven question is contained in the domain. The factor separation and power-of-three questions have different statements.",
+  "source_digest": "ba6edf48628112f8945d6f2497e902c88e0225fffa3546c5dfc2e9ccde157897",
+  "target_id": "proposition"
+}

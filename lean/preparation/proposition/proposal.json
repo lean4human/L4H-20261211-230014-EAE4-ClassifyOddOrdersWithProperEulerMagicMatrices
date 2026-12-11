@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Determine all odd integers $n>5$ for which $n\\ne 3^k$ for every $k\\in\\mathbb{N}$",
+      "id": "eligible-orders",
+      "lean_fragment": "∀ n : ℕ, 5 < n → Odd n → (∀ k : ℕ, n ≠ 3 ^ k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a criterion that decides, for every order in the specified range, whether such a matrix exists.",
+      "id": "uniform-terminating-criterion",
+      "lean_fragment": "  ∃ classifier : Nat.Partrec.Code,\n    ∀ n : ℕ, 5 < n → Odd n → (∀ k : ℕ, n ≠ 3 ^ k) →\n      ∃ hasProperMatrix : Bool,\n        (if hasProperMatrix then (1 : ℕ) else 0) ∈ Nat.Partrec.Code.eval classifier n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a criterion that decides, for every order in the specified range, whether such a matrix exists.",
+      "id": "classification-correctness",
+      "lean_fragment": "(hasProperMatrix = true ↔\n          ∃ (M : Matrix (Fin n) (Fin n) ℤ) (γ : ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 1$, an Euler magic matrix of order $n$ is an integer matrix $M\\in\\mathbb{Z}^{n\\times n}$ for which a nonzero integer $\\gamma$ satisfies",
+      "id": "integer-witness-and-constant",
+      "lean_fragment": "∃ (M : Matrix (Fin n) (Fin n) ℤ) (γ : ℤ),\n            γ ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "MM^{\\mathsf{T}}=\\gamma I_n,\\qquad",
+      "id": "row-gram-identity",
+      "lean_fragment": "M * Matrix.transpose M = γ • (1 : Matrix (Fin n) (Fin n) ℤ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=0}^{n-1}M_{i,i}^2=\\gamma,\\qquad",
+      "id": "main-diagonal",
+      "lean_fragment": "Finset.univ.sum (fun i : Fin n => (M i i) ^ 2) = γ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=0}^{n-1}M_{i,n-1-i}^2=\\gamma.",
+      "id": "reverse-diagonal",
+      "lean_fragment": "Finset.univ.sum (fun i : Fin n => (M i (Fin.rev i)) ^ 2) = γ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix is proper if $M_{i,j}^2\\ne M_{r,s}^2$ for all distinct positions $(i,j)$ and $(r,s)$ with indices in $\\{0,\\ldots,n-1\\}$.",
+      "id": "distinct-entry-squares",
+      "lean_fragment": "Function.Injective (fun p : Fin n × Fin n => (M p.1 p.2) ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5899a6a7a0da781ee24f2f63c7dba9b2ca55f255",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes a uniform effective decision criterion. At every eligible order the criterion must terminate and answer yes exactly when an integer matrix satisfies the shared orthogonality and diagonal conditions and has pairwise distinct entry squares.",
+      "credit": "Sanjit Singh Mehat poses the restricted classification in the second question of Problem Nine dot Three. The Euler magic matrix definition follows P. Müller. Mehat credits S. D. Kominers with an order five example and the earlier broader odd order question.",
+      "motivation": "Ordinary Euler magic matrices are already understood by order. This question asks how the extra requirement that all entry squares differ changes the existence pattern at odd orders beyond five outside the powers of three.",
+      "statement": "Determine all odd integers $n>5$ for which $n\\ne 3^k$ for every $k\\in\\mathbb{N}$ and there exists a proper Euler magic matrix of order $n$. Give a criterion that decides, for every order in the specified range, whether such a matrix exists.",
+      "title": "Which odd orders beyond five and outside the powers of three admit proper Euler magic matrices?"
+    },
+    "zh": {
+      "contribution": "形式化目标要求给出一个统一的有效判定准则。它在每个合格阶数上都须终止，并且恰好在存在同时满足行正交、两条对角线平方和条件与真性要求的整数矩阵时给出肯定答案。",
+      "credit": "Sanjit Singh Mehat 在第九点三题的第二句提出这个限定范围的分类问题。定义沿用 P. Müller 的工作。Mehat 同时提到 S. D. Kominers 的五阶真例和较早提出的更广泛奇数阶问题。",
+      "motivation": "普通欧拉幻方矩阵在各阶的存在性已有定论。这里考察加入所有元素平方两两不同的要求后，在大于五且排除三的幂的奇数阶上，真例的存在性如何随阶数变化。",
+      "statement": "确定哪些满足 $n>5$ 且对每个 $k\\in\\mathbb{N}$ 都有 $n\\ne 3^k$ 的奇数 $n$ 阶存在真欧拉幻方矩阵。给出一个判定准则，对这一范围内的每个阶数都能判定这样的矩阵是否存在。",
+      "title": "哪些大于五且不为三的幂的奇数阶存在真欧拉幻方矩阵？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-230014-EAE4-ClassifyOddOrdersWithProperEulerMagicMatrices",
+  "review_scope": {
+    "boundary_cases": "Seven is eligible and five is excluded by the strict bound. Every even order and each power of three is excluded. Allowing exponent zero is harmless because the resulting order is one.",
+    "correspondence": {
+      "conclusion": "There exists one executable classifier that terminates with a Boolean-coded value at every eligible order and returns its affirmative value exactly when the defining integer matrix and constant exist.",
+      "correspondence": "The frozen prose asks for a criterion deciding existence throughout the range. Lean spells out effective classification with a partial recursive code, in-range termination and both implications of correctness.",
+      "definitions": "Definition One dot One on page one fixes integer entries, a shared nonzero integer constant, the row Gram identity, the two diagonal square sums and distinct squares at all matrix positions.",
+      "hypotheses": "The input is a natural order strictly greater than five, odd, and unequal to every natural-exponent power of three. The matrix and its constant are witnesses for existence at that order.",
+      "reviewer": "site-review-YSZLOECR-CBbhjjIGLLJNh4r8BpRf17zNLclUnqg46Y",
+      "scope": "The order-seven question is the independently stated first sentence and lies inside this domain. The power-of-three and factor separation questions have their own statements and distinct requirements.",
+      "source_statement": "Mehat asks which odd orders greater than five outside the powers of three admit proper examples in the second sentence of Problem Nine dot Three, on page fifteen."
+    },
+    "dependencies": "The frozen file imports Mathlib for partial recursive codes, matrix operations, finite index reversal, finite sums and injectivity. The source is Mehat, with the definition credited to Müller.",
+    "domains": "Orders and exponents are natural numbers, the two index sets both enumerate zero through one less than the order, entries and the shared constant are integers, and the decision has two Boolean values.",
+    "nonvacuity": "Seven satisfies the order restrictions. Totality there requires an evaluation result, and correctness makes its affirmative and negative answers depend on genuine matrix existence at that order.",
+    "preparer": "site-publication-5899a6a7a0da781ee24f2f63c7dba9b2ca55f255",
+    "reviewer": "site-review-YSZLOECR-CBbhjjIGLLJNh4r8BpRf17zNLclUnqg46Y",
+    "source_sha256": "ba6edf48628112f8945d6f2497e902c88e0225fffa3546c5dfc2e9ccde157897",
+    "target_digest": "35d5b26d6a3f44e98613f38ee5602392a88a3a7f35edb23afcc23e36a3d5c8c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sanjit Singh Mehat"
+    ],
+    "locator": "Section Nine, the general question in Problem Nine dot Three, page fifteen.",
+    "path": "README.md",
+    "prior_credit": "Sanjit Singh Mehat posed the classification question. Mehat credits P. Müller for the definition of an Euler magic matrix and discusses S. D. Kominers's earlier work on proper examples in odd orders.",
+    "revision": "5899a6a7a0da781ee24f2f63c7dba9b2ca55f255",
+    "sha256": "ba6edf48628112f8945d6f2497e902c88e0225fffa3546c5dfc2e9ccde157897"
+  },
+  "source_digest": "ba6edf48628112f8945d6f2497e902c88e0225fffa3546c5dfc2e9ccde157897",
+  "sources": {
+    "README.md": {
+      "sha256": "ba6edf48628112f8945d6f2497e902c88e0225fffa3546c5dfc2e9ccde157897"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ classifier : Nat.Partrec.Code,\n    ∀ n : ℕ, 5 < n → Odd n → (∀ k : ℕ, n ≠ 3 ^ k) →\n      ∃ hasProperMatrix : Bool,\n        (if hasProperMatrix then (1 : ℕ) else 0) ∈ Nat.Partrec.Code.eval classifier n ∧\n        (hasProperMatrix = true ↔\n          ∃ (M : Matrix (Fin n) (Fin n) ℤ) (γ : ℤ),\n            γ ≠ 0 ∧\n            M * Matrix.transpose M = γ • (1 : Matrix (Fin n) (Fin n) ℤ) ∧\n            Finset.univ.sum (fun i : Fin n => (M i i) ^ 2) = γ ∧\n            Finset.univ.sum (fun i : Fin n => (M i (Fin.rev i)) ^ 2) = γ ∧\n            Function.Injective (fun p : Fin n × Fin n => (M p.1 p.2) ^ 2))\n",
+    "state": "preparing",
+    "target_digest": "35d5b26d6a3f44e98613f38ee5602392a88a3a7f35edb23afcc23e36a3d5c8c4"
+  },
+  "target_id": "proposition"
+}

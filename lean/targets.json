@@ -24,6 +24,30 @@
           "value": "这项分类将确定题设范围内哪些奇数阶存在真欧拉幻方矩阵。该类整数矩阵的各行两两正交且平方范数相同，两条对角线的平方和都等于这个公共值，所有元素的平方两两不同。"
         }
       },
+      "review": {
+        "boundary_cases": "Seven is eligible and five is excluded by the strict bound. Every even order and each power of three is excluded. Allowing exponent zero is harmless because the resulting order is one.",
+        "correspondence": {
+          "conclusion": "There exists one executable classifier that terminates with a Boolean-coded value at every eligible order and returns its affirmative value exactly when the defining integer matrix and constant exist.",
+          "correspondence": "The frozen prose asks for a criterion deciding existence throughout the range. Lean spells out effective classification with a partial recursive code, in-range termination and both implications of correctness.",
+          "definitions": "Definition One dot One on page one fixes integer entries, a shared nonzero integer constant, the row Gram identity, the two diagonal square sums and distinct squares at all matrix positions.",
+          "hypotheses": "The input is a natural order strictly greater than five, odd, and unequal to every natural-exponent power of three. The matrix and its constant are witnesses for existence at that order.",
+          "reviewer": "site-review-YSZLOECR-CBbhjjIGLLJNh4r8BpRf17zNLclUnqg46Y",
+          "scope": "The order-seven question is the independently stated first sentence and lies inside this domain. The power-of-three and factor separation questions have their own statements and distinct requirements.",
+          "source_statement": "Mehat asks which odd orders greater than five outside the powers of three admit proper examples in the second sentence of Problem Nine dot Three, on page fifteen."
+        },
+        "dependencies": "The frozen file imports Mathlib for partial recursive codes, matrix operations, finite index reversal, finite sums and injectivity. The source is Mehat, with the definition credited to Müller.",
+        "domains": "Orders and exponents are natural numbers, the two index sets both enumerate zero through one less than the order, entries and the shared constant are integers, and the decision has two Boolean values.",
+        "evidence": {
+          "audit_sha256": "589d0ea83f1b4812d5b86ecdb6bb55cd3708de39dedd213805fcd387502d505e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c1ef8b5d0e057cbec7ab6baf9ceea782f3c44f586b05c8f5ad490227d760147a"
+        },
+        "nonvacuity": "Seven satisfies the order restrictions. Totality there requires an evaluation result, and correctness makes its affirmative and negative answers depend on genuine matrix existence at that order.",
+        "preparer": "site-publication-5899a6a7a0da781ee24f2f63c7dba9b2ca55f255",
+        "reviewer": "site-review-YSZLOECR-CBbhjjIGLLJNh4r8BpRf17zNLclUnqg46Y",
+        "source_sha256": "ba6edf48628112f8945d6f2497e902c88e0225fffa3546c5dfc2e9ccde157897",
+        "target_digest": "35d5b26d6a3f44e98613f38ee5602392a88a3a7f35edb23afcc23e36a3d5c8c4"
+      },
       "source": {
         "authors": [
           "Sanjit Singh Mehat"
@@ -34,7 +58,7 @@
         "revision": "5899a6a7a0da781ee24f2f63c7dba9b2ca55f255",
         "sha256": "ba6edf48628112f8945d6f2497e902c88e0225fffa3546c5dfc2e9ccde157897"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "35d5b26d6a3f44e98613f38ee5602392a88a3a7f35edb23afcc23e36a3d5c8c4"
     }
   }
