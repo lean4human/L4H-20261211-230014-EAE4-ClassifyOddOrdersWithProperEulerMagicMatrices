@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-230014-EAE4-ClassifyOddOrdersWithProperEulerMagicMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine all odd integers $n>5$ for which $n\\ne 3^k$ for every $k\\in\\mathbb{N}$ and there exists a proper Euler magic matrix of order $n$. Give a criterion that decides, for every order in the specified range, whether such a matrix exists.",
+          "title": "Which odd orders beyond five and outside the powers of three admit proper Euler magic matrices?",
+          "value": "A classification would determine exactly which odd orders in the stated range admit integer matrices whose rows are orthogonal with a common squared norm, whose two diagonal sums of squares share that norm, and whose entry squares are pairwise distinct."
+        },
+        "zh": {
+          "statement": "确定哪些满足 $n>5$ 且对每个 $k\\in\\mathbb{N}$ 都有 $n\\ne 3^k$ 的奇数 $n$ 阶存在真欧拉幻方矩阵。给出一个判定准则，对这一范围内的每个阶数都能判定这样的矩阵是否存在。",
+          "title": "哪些大于五且不为三的幂的奇数阶存在真欧拉幻方矩阵？",
+          "value": "这项分类将确定题设范围内哪些奇数阶存在真欧拉幻方矩阵。该类整数矩阵的各行两两正交且平方范数相同，两条对角线的平方和都等于这个公共值，所有元素的平方两两不同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sanjit Singh Mehat"
+        ],
+        "locator": "Section Nine, the general question in Problem Nine dot Three, page fifteen.",
+        "path": "README.md",
+        "prior_credit": "Sanjit Singh Mehat posed the classification question. Mehat credits P. Müller for the definition of an Euler magic matrix and discusses S. D. Kominers's earlier work on proper examples in odd orders.",
+        "revision": "5899a6a7a0da781ee24f2f63c7dba9b2ca55f255",
+        "sha256": "ba6edf48628112f8945d6f2497e902c88e0225fffa3546c5dfc2e9ccde157897"
+      },
+      "state": "preparing",
+      "target_digest": "35d5b26d6a3f44e98613f38ee5602392a88a3a7f35edb23afcc23e36a3d5c8c4"
+    }
+  }
 }
